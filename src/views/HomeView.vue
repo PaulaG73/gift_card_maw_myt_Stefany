@@ -17,16 +17,16 @@
 
       <footer class="foot">
         <p class="place-line">
-          <span class="address">Camino Aculeo Km 2,5, sector Mansel · Champa, Paine</span>
+          <span class="address">Las Tuninas 260, Pichidangui</span>
           <span class="routes">
             Cómo llegar
             <a
-              href="https://www.google.com/maps/dir/?api=1&destination=Mujer%20Andina%20Wines%20Champa%20Paine"
+              href="https://www.google.com/maps/dir/?api=1&destination=Las%20Tuninas%20260%2C%20Pichidangui"
               target="_blank"
               rel="noopener"
             >Google Maps</a>
             <a
-              href="https://www.waze.com/ul?q=Mujer%20Andina%20Wines%20Champa&navigate=yes"
+              href="https://www.waze.com/ul?q=Las%20Tuninas%20260%2C%20Pichidangui&navigate=yes"
               target="_blank"
               rel="noopener"
             >Waze</a>
