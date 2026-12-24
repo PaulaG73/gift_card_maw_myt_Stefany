@@ -12,29 +12,36 @@
     <article class="card">
       <div class="column">
       <figure class="photo">
-        <img :src="photo" alt="Picnic en la viña, entre parras y mantas">
+        <div class="photo-row">
+          <figure class="moment moment-diver">
+            <img :src="diverPhoto" alt="Buzo rescatando una botella desde el fondo marino">
+          </figure>
+          <img class="hero" :src="photo" alt="Picnic en la viña, entre parras y mantas">
+        </div>
       </figure>
 
       <footer class="foot">
+        <p class="place-label">Lugar donde se realizará la experiencia</p>
         <p class="place-line">
-          <span class="address">Las Tuninas 260, Pichidangui</span>
-          <span class="routes">
-            Cómo llegar
-            <a
-              href="https://www.google.com/maps/dir/?api=1&destination=Las%20Tuninas%20260%2C%20Pichidangui"
-              target="_blank"
-              rel="noopener"
-            >Google Maps</a>
-            <a
-              href="https://www.waze.com/ul?q=Las%20Tuninas%20260%2C%20Pichidangui&navigate=yes"
-              target="_blank"
-              rel="noopener"
-            >Waze</a>
-          </span>
+          <span class="address">Las Tuninas 260, Pichidangui, Región de Coquimbo</span>
+        </p>
+        <p class="place-label">Cómo llegar</p>
+        <p class="routes">
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=Las%20Tuninas%20260%2C%20Pichidangui%2C%20Regi%C3%B3n%20de%20Coquimbo"
+            target="_blank"
+            rel="noopener"
+          >Google Maps</a>
+          <a
+            href="https://www.waze.com/ul?q=Las%20Tuninas%20260%2C%20Pichidangui%2C%20Regi%C3%B3n%20de%20Coquimbo&navigate=yes"
+            target="_blank"
+            rel="noopener"
+          >Waze</a>
         </p>
 
+        <div class="wa-row">
         <div class="wa-block">
-          <p class="wa-note">Comunícate aquí para coordinar tu visita durante el mes de enero</p>
+          <p class="wa-note">Comunícate aquí para coordinar tu visita durante el mes de febrero</p>
           <div class="wa-links">
             <a
               class="wa"
@@ -59,6 +66,10 @@
               +56 9 9824 1579
             </a>
           </div>
+        </div>
+          <figure class="moment moment-cage">
+            <img :src="cagePhoto" alt="Botellas de espumante en una jaula, cubiertas de vida marina">
+          </figure>
         </div>
       </footer>
       </div>
@@ -179,6 +190,8 @@ export default {
     return {
       seal,
       photo: `${process.env.BASE_URL}enoturismo.jpg`,
+      diverPhoto: `${process.env.BASE_URL}botella_buzo.jpg`,
+      cagePhoto: `${process.env.BASE_URL}botellas_jaula.jpg`,
       experienceName: 'Mujer Andina Mar y Tierra'
     }
   },
@@ -265,6 +278,11 @@ export default {
 .s5 { bottom: 22%; right: 18%; }
 .s6 { top: 18%; left: 48%; width: 5px; height: 5px; }
 
+@media (min-width: 768px) and (max-width: 1100px) {
+  .s1 { left: 1.5%; }
+  .s4 { top: 7%; left: 2%; }
+}
+
 .card {
   position: relative;
   z-index: 1;
@@ -292,20 +310,88 @@ export default {
   margin: 0;
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
 
-.photo img {
+.photo-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
   width: 100%;
+}
+
+.hero {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 0;
   height: auto;
   display: block;
   -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000 12%, #000 52%, transparent 98%),
-    linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 16%, #000 82%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent 0%, #000 12%, #000 52%, transparent 98%),
-    linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 16%, #000 82%, transparent 100%);
   mask-composite: intersect;
+}
+
+.moment {
+  --moment-fade:
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    radial-gradient(ellipse 90% 92% at 50% 48%, #000 58%, transparent 96%);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  overflow: hidden;
+}
+
+.moment-diver {
+  --moment-fade:
+    linear-gradient(to right, transparent 0%, #000 11%, #000 89%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%),
+    radial-gradient(ellipse 92% 94% at 50% 48%, #000 56%, transparent 97%);
+  flex: 0 0 auto;
+  align-self: stretch;
+  width: auto;
+  max-width: 34%;
+  height: auto;
+}
+
+.moment img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.92;
+  filter: saturate(0.86) contrast(1.02);
+  -webkit-mask-image: var(--moment-fade);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--moment-fade);
+  mask-composite: intersect;
+}
+
+.moment-diver img {
+  object-position: 42% 46%;
+}
+
+.moment-cage img {
+  object-position: 50% 48%;
+}
+
+.moment::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 42%, rgba(20, 53, 40, 0.38) 84%),
+    linear-gradient(180deg, rgba(28, 74, 54, 0.06), rgba(14, 41, 31, 0.18));
+  -webkit-mask-image: var(--moment-fade);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--moment-fade);
+  mask-composite: intersect;
+  pointer-events: none;
 }
 
 .panel {
@@ -534,6 +620,16 @@ h1 {
   font-style: italic;
 }
 
+.place-label {
+  margin: 0 0 4px;
+  font-family: "Raleway", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
+  color: rgba(244, 247, 241, 0.72);
+}
+
 .address {
   margin: 0;
   font-family: "Raleway", sans-serif;
@@ -619,12 +715,52 @@ h1 {
   border-bottom: 1px solid rgba(228, 201, 138, 0.45);
 }
 
+.wa-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  width: 100%;
+  margin: 10px 0 0;
+}
+
 .wa-block {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  margin: 10px 0 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.moment-cage {
+  flex: 0 0 148px;
+  width: 148px;
+}
+
+@media (min-width: 768px) {
+  .foot {
+    padding-right: 0;
+  }
+
+  .place-label,
+  .place-line,
+  .routes {
+    padding-right: 8%;
+  }
+
+  .wa-row {
+    display: grid;
+    grid-template-columns: max-content minmax(148px, 1fr);
+    align-items: center;
+    column-gap: 8px;
+    width: 100%;
+  }
+
+  .moment-cage {
+    justify-self: center;
+    width: 148px;
+  }
 }
 
 .wa-note {
@@ -669,7 +805,7 @@ h1 {
   fill: #25d366;
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 767px) {
   .stage {
     padding: 18px 16px 292px;
   }
@@ -738,7 +874,8 @@ h1 {
   .routes,
   .wa,
   .wa-block,
-  .wa-links {
+  .wa-links,
+  .wa-row {
     align-items: center;
     justify-content: center;
   }
@@ -776,7 +913,7 @@ h1 {
   }
 }
 
-@media (max-width: 800px) {
+@media (max-width: 767px) {
   .s3 {
     top: auto;
     left: 18px;
@@ -810,13 +947,22 @@ h1 {
     bottom: 18px;
   }
 
-  .photo img {
+  .hero {
     -webkit-mask-image:
-      linear-gradient(to bottom, transparent 0%, #000 14%, #000 64%, transparent 100%),
-      linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      linear-gradient(to bottom, transparent 0%, #000 16%, #000 82%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
     mask-image:
-      linear-gradient(to bottom, transparent 0%, #000 14%, #000 64%, transparent 100%),
-      linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      linear-gradient(to bottom, transparent 0%, #000 16%, #000 82%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  }
+
+  .photo-row {
+    gap: 4px;
+  }
+
+  .moment-cage {
+    flex-basis: 112px;
+    width: 112px;
   }
 
   .wish {
